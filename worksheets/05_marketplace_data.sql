@@ -1,7 +1,7 @@
 /*
 =============================================================================
-  SECTION 6: MARKETPLACE DATA
-  Zero to Snowflake HOL — July 30, 2026
+  SECTION 5: MARKETPLACE DATA
+  Zero to Snowflake HOL — December 3, 2026
   
   NOTE: The Marketplace subscription has been pre-provisioned.
   Browse the listing at Marketplace → Snowflake Marketplace, then run these queries.
@@ -12,7 +12,7 @@
 -- PART B: Explore the Marketplace Data
 -- ============================================================
 
--- Exercise 6.2: Discover available data
+-- Exercise 5.2: Discover available data
 SHOW VIEWS IN SCHEMA TU30_SNOWFLAKE_PUBLIC_DATA.PUBLIC_DATA_FREE LIMIT 20;
 
 -- Preview FX (foreign exchange) rate data — USD/CAD
@@ -22,7 +22,7 @@ WHERE BASE_CURRENCY_ID = 'USD' AND QUOTE_CURRENCY_ID = 'CAD'
 ORDER BY DATE DESC
 LIMIT 20;
 
--- Exercise 6.3: Explore Canadian economic data
+-- Exercise 5.3: Explore Canadian economic data
 SELECT VARIABLE_NAME, DATE, VALUE, UNIT
 FROM TU30_SNOWFLAKE_PUBLIC_DATA.PUBLIC_DATA_FREE.CANADA_STATCAN_TIMESERIES
 WHERE VARIABLE_NAME = 'Chartered bank administered interest rates - Prime rate'
@@ -33,7 +33,7 @@ LIMIT 20;
 -- PART C: Enrich Your Banking Data
 -- ============================================================
 
--- Exercise 6.4: Join transactions with FX rates
+-- Exercise 5.4: Join transactions with FX rates
 SELECT
     t.TRANSACTION_ID,
     t.TRANSACTION_DATE,
@@ -49,7 +49,7 @@ JOIN TU30_SNOWFLAKE_PUBLIC_DATA.PUBLIC_DATA_FREE.FX_RATES_TIMESERIES fx
 ORDER BY t.TRANSACTION_DATE DESC
 LIMIT 20;
 
--- Exercise 6.5: Monthly transaction volume with average exchange rate
+-- Exercise 5.5: Monthly transaction volume with average exchange rate
 SELECT
     DATE_TRUNC('MONTH', t.TRANSACTION_DATE) AS MONTH,
     COUNT(*) AS transaction_count,

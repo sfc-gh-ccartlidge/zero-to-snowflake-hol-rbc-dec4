@@ -1,7 +1,7 @@
 /*
 =============================================================================
-  SECTION 7: GOVERNANCE WITH HORIZON
-  Zero to Snowflake HOL — July 30, 2026
+  SECTION 6: GOVERNANCE WITH HORIZON
+  Zero to Snowflake HOL — December 3, 2026
 
   NOTE: Replace XX with your participant number (e.g., 05)
 =============================================================================
@@ -11,7 +11,7 @@
 -- PART B: Column-Level Masking
 -- ============================================================
 
--- Exercise 7.1: View sensitive data (before masking)
+-- Exercise 6.1: View sensitive data (before masking)
 SELECT
     CUSTOMER_ID,
     FIRST_NAME,
@@ -21,7 +21,7 @@ SELECT
 FROM CUSTOMERS
 LIMIT 10;
 
--- Exercise 7.2: Create a masking policy for email
+-- Exercise 6.2: Create a masking policy for email
 -- ⚠️ Replace XX with your participant number!
 CREATE OR REPLACE MASKING POLICY EMAIL_MASK AS (val STRING)
 RETURNS STRING ->
@@ -31,12 +31,12 @@ RETURNS STRING ->
         ELSE REGEXP_REPLACE(val, '.+@', '****@')
     END;
 
--- Exercise 7.3: Apply the masking policy
+-- Exercise 6.3: Apply the masking policy
 ALTER TABLE CUSTOMERS
     MODIFY COLUMN EMAIL
     SET MASKING POLICY EMAIL_MASK;
 
--- Exercise 7.4: Create and apply a masking policy for income
+-- Exercise 6.4: Create and apply a masking policy for income
 -- ⚠️ Replace XX with your participant number!
 CREATE OR REPLACE MASKING POLICY INCOME_MASK AS (val NUMBER)
 RETURNS NUMBER ->
@@ -50,11 +50,11 @@ ALTER TABLE CUSTOMERS
     MODIFY COLUMN ANNUAL_INCOME
     SET MASKING POLICY INCOME_MASK;
 
--- Exercise 7.5: Test — query YOUR schema (you see unmasked data)
+-- Exercise 6.5: Test — query YOUR schema (you see unmasked data)
 SELECT CUSTOMER_ID, EMAIL, ANNUAL_INCOME
 FROM CUSTOMERS LIMIT 5;
 
--- Exercise 7.6: Test — query ANOTHER participant's schema (you see masked data!)
+-- Exercise 6.6: Test — query ANOTHER participant's schema (you see masked data!)
 -- ⚠️ Pick a neighbor's schema number (e.g., RETAIL_BANKING_01)
 SELECT CUSTOMER_ID, EMAIL, ANNUAL_INCOME
 FROM TU30_ZERO_TO_SNOWFLAKE_LAB.RETAIL_BANKING_01.CUSTOMERS
@@ -64,7 +64,7 @@ LIMIT 5;
 -- PART C: Row Access Policies
 -- ============================================================
 
--- Exercise 7.7: Create a row access policy
+-- Exercise 6.7: Create a row access policy
 -- ⚠️ Replace XX with your participant number!
 CREATE OR REPLACE ROW ACCESS POLICY PROVINCE_ACCESS AS (province_val VARCHAR)
 RETURNS BOOLEAN ->
@@ -74,17 +74,17 @@ RETURNS BOOLEAN ->
         ELSE province_val = 'Ontario'
     END;
 
--- Exercise 7.8: Apply the row access policy
+-- Exercise 6.8: Apply the row access policy
 ALTER TABLE CUSTOMERS
     ADD ROW ACCESS POLICY PROVINCE_ACCESS ON (PROVINCE);
 
--- Exercise 7.9: Test — query YOUR schema (all provinces visible)
+-- Exercise 6.9: Test — query YOUR schema (all provinces visible)
 SELECT PROVINCE, COUNT(*) AS customer_count
 FROM CUSTOMERS
 GROUP BY PROVINCE
 ORDER BY customer_count DESC;
 
--- Exercise 7.10: Test — query ANOTHER participant's schema (only Ontario)
+-- Exercise 6.10: Test — query ANOTHER participant's schema (only Ontario)
 -- ⚠️ Pick a neighbor's schema number
 SELECT PROVINCE, COUNT(*) AS customer_count
 FROM TU30_ZERO_TO_SNOWFLAKE_LAB.RETAIL_BANKING_01.CUSTOMERS

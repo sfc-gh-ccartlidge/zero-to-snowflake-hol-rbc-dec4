@@ -68,7 +68,7 @@ st.markdown("---")
 
 st.header("Part B: Create a Streamlit App")
 
-st.markdown("#### Exercise 8.1 — Create a new Streamlit app in Workspaces")
+st.markdown("#### Exercise 7.1 — Create a new Streamlit app in Workspaces")
 
 st.markdown("""
 1. In Snowsight, click **Projects → Workspaces** in the left navigation
@@ -82,7 +82,7 @@ st.markdown("""
 The app will automatically be assigned a **compute pool** — no warehouse configuration needed.
 """)
 
-st.markdown("#### Exercise 8.2 — Replace the default code")
+st.markdown("#### Exercise 7.2 — Replace the default code")
 
 st.markdown("Delete the template code and paste the following:")
 
@@ -166,7 +166,7 @@ product_df = session.sql(f\"\"\"
 st.bar_chart(product_df.set_index("PRODUCT_NAME")["REVENUE"])
 """, language="python")
 
-st.markdown("#### Exercise 8.3 — Run the app")
+st.markdown("#### Exercise 7.3 — Run the app")
 
 st.markdown("""
 1. Click **Run** (top-left) to execute the app

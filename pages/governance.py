@@ -75,7 +75,7 @@ A masking policy dynamically replaces column values at query time based on the r
 running the query. The underlying data is never modified.
 """)
 
-st.markdown("#### Exercise 7.1 — View sensitive data (before masking)")
+st.markdown("#### Exercise 6.1 — View sensitive data (before masking)")
 
 st.code("""
 -- With your lab role, you can see all data
@@ -89,7 +89,7 @@ FROM CUSTOMERS
 LIMIT 10;
 """, language="sql")
 
-st.markdown("#### Exercise 7.2 — Create a masking policy for email")
+st.markdown("#### Exercise 6.2 — Create a masking policy for email")
 
 st.warning("""
 ⚠️ **Replace `XX` with your participant number** (e.g., `_05` if you are User 05).
@@ -114,7 +114,7 @@ st.info("""
 - The underlying data is never changed — masking happens dynamically at query time
 """)
 
-st.markdown("#### Exercise 7.3 — Apply the masking policy")
+st.markdown("#### Exercise 6.3 — Apply the masking policy")
 
 st.code("""
 ALTER TABLE CUSTOMERS
@@ -122,7 +122,7 @@ ALTER TABLE CUSTOMERS
     SET MASKING POLICY EMAIL_MASK;
 """, language="sql")
 
-st.markdown("#### Exercise 7.4 — Create and apply a masking policy for income")
+st.markdown("#### Exercise 6.4 — Create and apply a masking policy for income")
 
 st.code("""
 CREATE OR REPLACE MASKING POLICY INCOME_MASK AS (val NUMBER)
@@ -138,7 +138,7 @@ ALTER TABLE CUSTOMERS
     SET MASKING POLICY INCOME_MASK;
 """, language="sql")
 
-st.markdown("#### Exercise 7.5 — Test: Query YOUR schema (unmasked)")
+st.markdown("#### Exercise 6.5 — Test: Query YOUR schema (unmasked)")
 
 st.code("""
 -- Your role matches the policy — you see full data
@@ -148,9 +148,9 @@ FROM CUSTOMERS LIMIT 5;
 
 st.success("✅ You should see real email addresses and income values — your role is authorized.")
 
-st.markdown("#### Exercise 7.6 — Test: Query ANOTHER participant's schema (masked)")
+st.markdown("#### Exercise 6.6 — Test: Query ANOTHER participant's schema (masked)")
 
-st.warning("⚠️ **Pick a neighbor's schema number** (e.g., if you are User 05, try RETAIL_BANKING_03). Your neighbor must have completed Exercises 7.2–7.5 for this to work — if they haven't applied their masking policy yet, you'll see unmasked data.")
+st.warning("⚠️ **Pick a neighbor's schema number** (e.g., if you are User 05, try RETAIL_BANKING_03). Your neighbor must have completed Exercises 6.2–6.5 for this to work — if they haven't applied their masking policy yet, you'll see unmasked data.")
 
 st.code("""
 -- Query another participant's table — your role does NOT match their policy
@@ -174,7 +174,7 @@ Row access policies filter which **rows** a user can see. This is powerful for m
 scenarios or restricting access by geography, business unit, or segment.
 """)
 
-st.markdown("#### Exercise 7.7 — Create a row access policy")
+st.markdown("#### Exercise 6.7 — Create a row access policy")
 
 st.warning("⚠️ **Replace `XX` with your participant number.**")
 
@@ -189,14 +189,14 @@ RETURNS BOOLEAN ->
     END;
 """, language="sql")
 
-st.markdown("#### Exercise 7.8 — Apply the row access policy")
+st.markdown("#### Exercise 6.8 — Apply the row access policy")
 
 st.code("""
 ALTER TABLE CUSTOMERS
     ADD ROW ACCESS POLICY PROVINCE_ACCESS ON (PROVINCE);
 """, language="sql")
 
-st.markdown("#### Exercise 7.9 — Test: Query YOUR schema (all rows)")
+st.markdown("#### Exercise 6.9 — Test: Query YOUR schema (all rows)")
 
 st.code("""
 -- Your role matches — you see all provinces
@@ -208,9 +208,9 @@ ORDER BY customer_count DESC;
 
 st.success("✅ You should see all 6 provinces (Alberta, British Columbia, Manitoba, Nova Scotia, Ontario, Quebec).")
 
-st.markdown("#### Exercise 7.10 — Test: Query ANOTHER participant's schema (restricted)")
+st.markdown("#### Exercise 6.10 — Test: Query ANOTHER participant's schema (restricted)")
 
-st.warning("⚠️ Same neighbor as before — they must have completed Exercises 7.7–7.9 for the row access policy to be in effect.")
+st.warning("⚠️ Same neighbor as before — they must have completed Exercises 6.7–6.9 for the row access policy to be in effect.")
 
 st.code("""
 -- Query another participant's table — you only see Ontario rows

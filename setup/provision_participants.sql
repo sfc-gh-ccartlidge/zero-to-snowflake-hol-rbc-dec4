@@ -6,8 +6,8 @@
   This script creates:
     - A dedicated database (TU30_ZERO_TO_SNOWFLAKE_LAB)
     - A shared warehouse (COMPUTE_WH)
-    - 30 roles (TU30_ZERO_TO_SNOWFLAKE_LAB_USER_01 .. TU30_ZERO_TO_SNOWFLAKE_LAB_USER_30) granted to PUBLIC
-    - 30 schemas cloned from RETAIL_BANKING (RETAIL_BANKING_01 .. _30)
+    - 47 roles (TU30_ZERO_TO_SNOWFLAKE_LAB_USER_01 .. TU30_ZERO_TO_SNOWFLAKE_LAB_USER_47) granted to PUBLIC
+    - 47 schemas cloned from RETAIL_BANKING (RETAIL_BANKING_01 .. _47)
     - All necessary grants for every exercise in the HOL
     
   Roles are granted to PUBLIC so participants self-select their seat number.
@@ -24,7 +24,7 @@ SET DB_NAME       = 'TU30_ZERO_TO_SNOWFLAKE_LAB';
 SET SOURCE_DB     = 'TU30_CORTEX_ANALYST_LAB';
 SET SOURCE_SCHEMA = 'RETAIL_BANKING';
 SET WAREHOUSE     = 'COMPUTE_WH';
-SET NUM_USERS     = 30;
+SET NUM_USERS     = 47;
 
 USE ROLE ACCOUNTADMIN;
 
@@ -80,7 +80,7 @@ BEGIN
         
         -- ============================================================
         -- GRANT: Schema ownership (their isolated workspace)
-        -- Covers: CREATE/DROP TABLE, DYNAMIC TABLE, VIEW, MASKING POLICY,
+        -- Covers: CREATE/DROP TABLE, VIEW, MASKING POLICY,
         --         ROW ACCESS POLICY, STREAMLIT, ALTER TABLE, UNDROP, etc.
         -- ============================================================
         EXECUTE IMMEDIATE 'GRANT OWNERSHIP ON SCHEMA ' || $DB_NAME || '.' || schema_name || ' TO ROLE ' || role_name || ' REVOKE CURRENT GRANTS';
@@ -135,7 +135,7 @@ WHERE CATALOG_NAME = 'TU30_ZERO_TO_SNOWFLAKE_LAB' AND SCHEMA_NAME LIKE 'RETAIL_B
 -- THEIR SCHEMA (RETAIL_BANKING_XX):
 --   ✅ OWNERSHIP — full control of all objects:
 --      • SELECT, INSERT, UPDATE, DELETE on tables
---      • CREATE/DROP TABLE, VIEW, DYNAMIC TABLE
+--      • CREATE/DROP TABLE, VIEW
 --      • CREATE/DROP MASKING POLICY, ROW ACCESS POLICY
 --      • CREATE STREAMLIT
 --      • ALTER TABLE (apply/remove policies)
@@ -160,7 +160,7 @@ WHERE CATALOG_NAME = 'TU30_ZERO_TO_SNOWFLAKE_LAB' AND SCHEMA_NAME LIKE 'RETAIL_B
 /*
 USE ROLE ACCOUNTADMIN;
 
--- Drop the entire HOL database (removes all 30 schemas + source)
+-- Drop the entire HOL database (removes all 47 schemas + source)
 DROP DATABASE IF EXISTS TU30_ZERO_TO_SNOWFLAKE_LAB;
 DROP WAREHOUSE IF EXISTS COMPUTE_WH;
 
@@ -169,7 +169,7 @@ BEGIN
     LET i INTEGER := 1;
     LET role_name VARCHAR;
     
-    FOR i IN 1 TO 30 DO
+    FOR i IN 1 TO 47 DO
         role_name := 'TU30_ZERO_TO_SNOWFLAKE_LAB_USER_' || LPAD(i::VARCHAR, 2, '0');
         EXECUTE IMMEDIATE 'DROP ROLE IF EXISTS ' || role_name;
     END FOR;

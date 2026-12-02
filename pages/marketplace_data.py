@@ -47,7 +47,7 @@ st.markdown("---")
 st.header("Part A: Browse the Snowflake Marketplace")
 
 st.markdown("""
-#### Exercise 6.1 — Navigate to the Marketplace
+#### Exercise 5.1 — Navigate to the Marketplace
 
 1. In Snowsight, click **Marketplace → Snowflake Marketplace** in the left nav.
 2. You'll see featured and recommended listings.
@@ -74,7 +74,7 @@ The listing created a database called `TU30_SNOWFLAKE_PUBLIC_DATA` with a single
 demographics, and more.
 """)
 
-st.markdown("#### Exercise 6.2 — Discover available data")
+st.markdown("#### Exercise 5.2 — Discover available data")
 
 st.code("""
 -- See the schema structure
@@ -95,7 +95,7 @@ st.success("""
 no pipelines, no storage costs on your end. This data refreshes automatically.
 """)
 
-st.markdown("#### Exercise 6.3 — Explore Canadian economic data")
+st.markdown("#### Exercise 5.3 — Explore Canadian economic data")
 
 st.code("""
 -- Bank of Canada Prime Rate over time
@@ -118,7 +118,7 @@ We'll join our `TRANSACTIONS` table with the `FX_RATES_TIMESERIES` view to see w
 USD/CAD exchange rate was on each transaction date.
 """)
 
-st.markdown("#### Exercise 6.4 — Join transactions with FX rates")
+st.markdown("#### Exercise 5.4 — Join transactions with FX rates")
 
 st.code("""
 -- Enrich transactions with the USD/CAD rate on the transaction date
@@ -144,7 +144,7 @@ query — no data loading, no API calls, no ETL pipelines. The data lives in Sno
 infrastructure and is always current.
 """)
 
-st.markdown("#### Exercise 6.5 — Aggregate by month with FX context")
+st.markdown("#### Exercise 5.5 — Aggregate by month with FX context")
 
 st.code("""
 -- Monthly transaction volume with average exchange rate
@@ -196,5 +196,5 @@ You've learned:
 - Marketplace data can be joined directly with your internal tables
 - This pattern enables enriched analytics (FX rates, economic indicators) without data movement
 
-**Next →** Head to **Section 7: Governance** to secure your data with masking and row access policies.
+**Next →** Head to **Section 6: Governance** to secure your data with masking and row access policies.
 """)

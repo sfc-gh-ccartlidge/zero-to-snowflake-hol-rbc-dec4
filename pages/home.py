@@ -1,15 +1,15 @@
 import streamlit as st
 
 st.markdown('<p class="big-title">Zero to Snowflake</p>', unsafe_allow_html=True)
-st.markdown('<p class="subtitle">Hands-on Lab · September 28, 2026</p>', unsafe_allow_html=True)
+st.markdown('<p class="subtitle">Hands-on Lab · December 3, 2026</p>', unsafe_allow_html=True)
 
 col1, col2, col3 = st.columns(3)
 with col1:
     st.markdown('<p class="metric-label">Sections</p>', unsafe_allow_html=True)
-    st.markdown('<p class="metric-value">8</p>', unsafe_allow_html=True)
+    st.markdown('<p class="metric-value">7</p>', unsafe_allow_html=True)
 with col2:
     st.markdown('<p class="metric-label">Exercises</p>', unsafe_allow_html=True)
-    st.markdown('<p class="metric-value">30+</p>', unsafe_allow_html=True)
+    st.markdown('<p class="metric-value">25+</p>', unsafe_allow_html=True)
 with col3:
     st.markdown('<p class="metric-label">Duration</p>', unsafe_allow_html=True)
     st.markdown('<p class="metric-value">3 hrs</p>', unsafe_allow_html=True)
@@ -57,10 +57,9 @@ st.markdown("""
 | 2 | **Querying & Analytics** | Joins, aggregates, window functions, time-series |
 | 3 | **Results Cache & Cloning** | Observe caching, create zero-copy clones |
 | 4 | **Time Travel & UNDROP** | Query historical data, recover dropped objects |
-| 5 | **Dynamic Tables** | Build declarative auto-refreshing pipelines |
-| 6 | **Marketplace Data** | Subscribe to free data, join with banking tables |
-| 7 | **Governance** | Column masking, row access policies |
-| 8 | **Streamlit in Snowflake** | Build an interactive banking dashboard |
+| 5 | **Marketplace Data** | Subscribe to free data, join with banking tables |
+| 6 | **Governance** | Column masking, row access policies |
+| 7 | **Streamlit in Snowflake** | Build an interactive banking dashboard |
 """)
 
 st.markdown("---")
