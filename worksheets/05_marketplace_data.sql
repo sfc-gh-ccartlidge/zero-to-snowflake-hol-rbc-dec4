@@ -1,7 +1,7 @@
 /*
 =============================================================================
   SECTION 5: MARKETPLACE DATA
-  Zero to Snowflake HOL — December 3, 2026
+  Zero to Snowflake HOL — December 4, 2026
   
   NOTE: The Marketplace subscription has been pre-provisioned.
   Browse the listing at Marketplace → Snowflake Marketplace, then run these queries.

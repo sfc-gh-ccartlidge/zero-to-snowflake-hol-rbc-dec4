@@ -89,7 +89,7 @@ st.header("Step 3: Keep this guide open")
 st.markdown("""
 Keep this browser tab open throughout the lab:
 
-👉 **https://zero-to-snowflake-hol-rbc-dec3.streamlit.app**
+👉 **https://zero-to-snowflake-hol-rbc-dec4.streamlit.app**
 
 Use the sidebar to navigate between sections. Each section has:
 - A **concept intro** explaining what you'll learn

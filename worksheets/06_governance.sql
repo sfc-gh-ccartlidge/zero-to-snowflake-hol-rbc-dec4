@@ -1,7 +1,7 @@
 /*
 =============================================================================
   SECTION 6: GOVERNANCE WITH HORIZON
-  Zero to Snowflake HOL — December 3, 2026
+  Zero to Snowflake HOL — December 4, 2026
 
   NOTE: Replace XX with your participant number (e.g., 05)
 =============================================================================

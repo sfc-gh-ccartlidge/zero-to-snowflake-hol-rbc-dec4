@@ -1,6 +1,6 @@
 -- =============================================================================
 --   SECTION 7: STREAMLIT IN SNOWFLAKE
---   Zero to Snowflake HOL — December 3, 2026
+--   Zero to Snowflake HOL — December 4, 2026
 -- =============================================================================
 --
 --   This section is done through the Snowsight UI, not a SQL worksheet.
