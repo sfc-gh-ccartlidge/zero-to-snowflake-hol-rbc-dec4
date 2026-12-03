@@ -6,8 +6,8 @@
   This script creates:
     - A dedicated database (TU30_ZERO_TO_SNOWFLAKE_LAB)
     - A shared warehouse (COMPUTE_WH)
-    - 47 roles (TU30_ZERO_TO_SNOWFLAKE_LAB_USER_01 .. TU30_ZERO_TO_SNOWFLAKE_LAB_USER_47) granted to PUBLIC
-    - 47 schemas cloned from RETAIL_BANKING (RETAIL_BANKING_01 .. _47)
+    - 48 roles (TU30_ZERO_TO_SNOWFLAKE_LAB_USER_01 .. TU30_ZERO_TO_SNOWFLAKE_LAB_USER_48) granted to PUBLIC
+    - 48 schemas cloned from RETAIL_BANKING (RETAIL_BANKING_01 .. _48)
     - All necessary grants for every exercise in the HOL
     
   Roles are granted to PUBLIC so participants self-select their seat number.
@@ -24,7 +24,7 @@ SET DB_NAME       = 'TU30_ZERO_TO_SNOWFLAKE_LAB';
 SET SOURCE_DB     = 'TU30_CORTEX_ANALYST_LAB';
 SET SOURCE_SCHEMA = 'RETAIL_BANKING';
 SET WAREHOUSE     = 'COMPUTE_WH';
-SET NUM_USERS     = 47;
+SET NUM_USERS     = 48;
 
 USE ROLE ACCOUNTADMIN;
 
@@ -160,7 +160,7 @@ WHERE CATALOG_NAME = 'TU30_ZERO_TO_SNOWFLAKE_LAB' AND SCHEMA_NAME LIKE 'RETAIL_B
 /*
 USE ROLE ACCOUNTADMIN;
 
--- Drop the entire HOL database (removes all 47 schemas + source)
+-- Drop the entire HOL database (removes all 48 schemas + source)
 DROP DATABASE IF EXISTS TU30_ZERO_TO_SNOWFLAKE_LAB;
 DROP WAREHOUSE IF EXISTS COMPUTE_WH;
 
@@ -169,7 +169,7 @@ BEGIN
     LET i INTEGER := 1;
     LET role_name VARCHAR;
     
-    FOR i IN 1 TO 47 DO
+    FOR i IN 1 TO 48 DO
         role_name := 'TU30_ZERO_TO_SNOWFLAKE_LAB_USER_' || LPAD(i::VARCHAR, 2, '0');
         EXECUTE IMMEDIATE 'DROP ROLE IF EXISTS ' || role_name;
     END FOR;

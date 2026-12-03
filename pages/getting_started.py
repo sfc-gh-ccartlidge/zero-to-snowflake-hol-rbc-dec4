@@ -23,7 +23,7 @@ you'll use it throughout the entire lab.
 
 st.dataframe(
     {
-        "#": [f"{i:02d}" for i in range(1, 48)],
+        "#": [f"{i:02d}" for i in range(1, 49)],
         "Name": [
             "Allegritti, Joseph",
             "Bade, Guled",
@@ -72,9 +72,10 @@ st.dataframe(
             "Zhao, Echo",
             "Zhao, Victoria",
             "Zhu, Frank",
+            "Luo, Shirley",
         ],
-        "Role": [f"TU30_ZERO_TO_SNOWFLAKE_LAB_USER_{i:02d}" for i in range(1, 48)],
-        "Schema": [f"RETAIL_BANKING_{i:02d}" for i in range(1, 48)],
+        "Role": [f"TU30_ZERO_TO_SNOWFLAKE_LAB_USER_{i:02d}" for i in range(1, 49)],
+        "Schema": [f"RETAIL_BANKING_{i:02d}" for i in range(1, 49)],
     },
     use_container_width=True,
     hide_index=True,
